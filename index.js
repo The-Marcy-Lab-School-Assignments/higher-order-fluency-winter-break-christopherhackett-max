@@ -13,11 +13,74 @@ const alumni = [
 
 // Questions 1-7 (using animals array)
 
+const pluralize = (animals) => {
+  return animals.map(animal => animal + 's')
+}
+
+const uppercase = (animals) => {
+  return animals.map(animal => animal[0].toUpperCase() + animal.slice(1))
+}
+
+const longWords = (animals) => {
+  return animals.filter(animal => animal.length > 3)
+}
+
+const oddLength = (animals) => {
+  return animals.filter(animal => animal.length % 2 !== 0)
+}
+
+const longToShort = (animals) => {
+  return animals.toSorted((a, b) => b.length - a.length)
+}
+
+const noVowel = (animals) => {
+  return animals.map(animal => animal.replace(/[aeiou]/gi, 'x'))
+}
+
+const allFour = (animals) => {
+  return animals.every(animal => animal.length === 4)
+}
+
 // Questions 8-9 (using numbers array)
+
+const sum = (numbers) => {
+  return numbers.reduce((acc, num) => acc + num, 0)
+}
+
+const evenNumbers = (numbers) => {
+  return numbers.filter(num => num % 2 === 0)
+}
 
 // Questions 10-15 (using alumni array)
 
+const oddJob = (alumni) => {
+  return alumni.filter(alum => alum.job.length % 2 !== 0)
+}
 
+const updateLanguage = (alumni) => {
+  return alumni.map(alum => {
+    if (alum.language === "JavaScript") {
+      return { ...alum, language: 'ES6' }
+    }
+    return alum
+  })
+}
+
+const orderedAlumni = (alumni) => {
+  return alumni.toSorted((a, b) => b.age - a.age)
+}
+
+const averageAge = (alumni) => {
+  return Math.round(alumni.reduce((total, alum) => total + alum.age / alumni.length, 0))
+}
+
+const ninetiesBabies = (alumni) => {
+  return alumni.filter(alum => alum.age > 25)
+}
+
+const allUseJavaScript = (alumni) => {
+  return alumni.every(alum => alum.language === 'JavaScript')
+}
 // Test the functions
 console.log('=== Testing with animals array (Questions 1-7) ===');
 console.log('1. pluralize:', pluralize(animals));
